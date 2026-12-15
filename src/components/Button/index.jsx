@@ -36,39 +36,37 @@ export default function Button({
   }
 
   const base =
-    "inline-flex items-center justify-center gap-2 font-semibold cursor-pointer select-none transition-all duration-200 outline-none no-underline whitespace-nowrap";
+    "inline-flex items-center justify-center gap-2 font-semibold cursor-pointer select-none transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 no-underline whitespace-nowrap";
   const sizes = small
-    ? "px-3 py-1.5 text-xs rounded-lg"
+    ? "px-3.5 py-1.5 text-xs rounded-lg"
     : large
-    ? "px-6 py-3 text-base rounded-xl"
+    ? "px-6 py-3 text-sm rounded-xl"
     : "px-4 py-2.5 text-sm rounded-xl";
   const roundedCls = rounded ? "!rounded-full" : "";
-  const disableCls = disable
-    ? "opacity-40 pointer-events-none grayscale"
-    : "";
+  const disableCls = disable ? "opacity-45 pointer-events-none" : "";
 
   let variant =
-    "bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white";
+    "bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/80 hover:text-slate-900";
   if (primary)
     variant =
-      "bg-indigo-600 text-white border-0 hover:bg-indigo-500 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30";
+      "bg-blue-600 text-white border border-blue-600 hover:bg-blue-700 shadow-sm hover:shadow";
   if (secondary)
     variant =
-      "bg-pink-600 text-white border-0 hover:bg-pink-500 shadow-lg shadow-pink-500/20";
+      "bg-orange-600 text-white border border-orange-600 hover:bg-orange-700 shadow-sm";
   if (outline)
     variant =
-      "bg-transparent text-indigo-400 border border-indigo-500/50 hover:bg-indigo-500/10 hover:border-indigo-400";
+      "bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:bg-blue-50/60 hover:text-blue-700";
   if (danger)
     variant =
-      "bg-red-600 text-white border-0 hover:bg-red-500 shadow-lg shadow-red-500/20";
+      "bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white hover:border-red-600";
   if (noBackground)
-    variant = "bg-transparent text-slate-400 border-0 hover:text-white";
+    variant = "bg-transparent text-slate-600 border-0 hover:text-slate-900 hover:bg-slate-100";
 
   const hoverAnim = noHoverAnimation
     ? ""
     : scaleHoverAnimation
-    ? "hover:scale-110 active:scale-95"
-    : "hover:-translate-y-0.5 active:translate-y-0";
+    ? "hover:scale-105 active:scale-95"
+    : "active:scale-[0.98]";
 
   const classes =
     `${base} ${sizes} ${variant} ${roundedCls} ${disableCls} ${hoverAnim} ${className}`.trim();

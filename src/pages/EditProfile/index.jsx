@@ -49,18 +49,18 @@ export default function EditProfile() {
   const isSaveDisabled = JSON.stringify(user) === JSON.stringify(originalUser);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 py-6 md:py-10">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 py-6 md:py-10">
       <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-white transition-colors mb-6 bg-transparent border-none cursor-pointer">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 transition-colors mb-6 bg-transparent border-none cursor-pointer">
           <FontAwesomeIcon icon={faArrowLeft} /> Quay lại
         </button>
 
-        <form onSubmit={handleSave} className="bg-white/5 border border-white/10 rounded-2xl md:rounded-3xl backdrop-blur-xl shadow-2xl overflow-hidden animate-[slideUp_0.35s_ease]">
+        <form onSubmit={handleSave} className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl backdrop-blur-xl shadow-2xl overflow-hidden animate-[slideUp_0.35s_ease]">
           {/* Avatar — mobile: top, desktop: right */}
           <div className="flex flex-col-reverse md:grid md:grid-cols-5">
             {/* Form fields */}
             <div className="md:col-span-3 p-6 md:p-8 space-y-5">
-              <h2 className="text-2xl font-bold text-white">Chỉnh sửa thông tin</h2>
+              <h2 className="text-2xl font-bold text-slate-900">Chỉnh sửa thông tin</h2>
               <div className="space-y-4 pt-2">
                 <Input type="text" placeholder="Họ" icon={<FontAwesomeIcon icon={faUser} />} name="lastname" value={user.lastname} onChange={handleChange} />
                 <Input type="text" placeholder="Tên" icon={<FontAwesomeIcon icon={faUser} />} name="firstname" value={user.firstname} onChange={handleChange} />
@@ -76,12 +76,12 @@ export default function EditProfile() {
             </div>
 
             {/* Avatar panel */}
-            <div className="md:col-span-2 p-6 md:p-8 flex flex-col items-center justify-center gap-4 bg-white/[0.02] border-b md:border-b-0 md:border-l border-white/5">
+            <div className="md:col-span-2 p-6 md:p-8 flex flex-col items-center justify-center gap-4 bg-slate-50 border-b md:border-b-0 md:border-l border-slate-200/80">
               <div className="relative group">
                 <img src={avatar} alt="Avatar" className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover ring-4 ring-white/10 group-hover:ring-indigo-500/50 transition-all" />
                 <input type="file" name="avatar" id="avatar" ref={avatarImg} onChange={handleAvatarChange} className="hidden" />
                 <label htmlFor="avatar" className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                  <FontAwesomeIcon icon={faImage} className="text-white text-2xl" />
+                  <FontAwesomeIcon icon={faImage} className="text-slate-900 text-2xl" />
                 </label>
               </div>
               <p className="text-xs text-slate-600">Click để đổi ảnh đại diện</p>

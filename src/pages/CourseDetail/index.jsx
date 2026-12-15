@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import Pagination from "../../components/Pagination";
 import Review from "../../components/Review";
 import { getToken } from "../../App";
+import RichContent from "../../components/RichContent";
 import Popup from "../../components/Popup";
 import NumberDisplay from "../../components/NumberDisplay";
 
@@ -74,12 +75,12 @@ export default function CourseDetail() {
   if (!course) return <Loader />;
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 py-10">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 py-10">
       <div className="container mx-auto px-6 max-w-4xl space-y-8">
         {/* Hero */}
         <div className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 rounded-3xl p-8 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-            <h1 className="text-3xl font-extrabold text-white tracking-tight">{course.name}</h1>
+            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">{course.name}</h1>
             <Star rating={course.star} />
           </div>
           <p className="text-slate-400">{course.description}</p>
@@ -118,14 +119,14 @@ export default function CourseDetail() {
         </Popup>
 
         {/* Introduction */}
-        <section className="bg-white/5 border border-white/10 rounded-3xl p-8">
-          <h3 className="text-xl font-bold text-white mb-4">Giới thiệu</h3>
-          <div className="prose prose-invert prose-sm max-w-none text-slate-300" dangerouslySetInnerHTML={{ __html: course.introduction }} />
+        <section className="bg-white border border-slate-200 rounded-3xl p-8">
+          <h3 className="text-xl font-bold text-slate-900 mb-4">Giới thiệu</h3>
+          <RichContent html={course.introduction} />
         </section>
 
         {/* Lessons */}
-        <section className="bg-white/5 border border-white/10 rounded-3xl p-8">
-          <h3 className="text-xl font-bold text-white mb-4">Bài học ({course.lessons.length})</h3>
+        <section className="bg-white border border-slate-200 rounded-3xl p-8">
+          <h3 className="text-xl font-bold text-slate-900 mb-4">Bài học ({course.lessons.length})</h3>
           <div className="space-y-2">
             {course.lessons.map((lesson, index) => (
               <LessonInfo key={index} index={index + 1} lesson={lesson} courseId={course.id} disable={!course.enroll} />
@@ -134,8 +135,8 @@ export default function CourseDetail() {
         </section>
 
         {/* Reviews */}
-        <section className="bg-white/5 border border-white/10 rounded-3xl p-8 space-y-4">
-          <h3 className="text-xl font-bold text-white">Đánh giá</h3>
+        <section className="bg-white border border-slate-200 rounded-3xl p-8 space-y-4">
+          <h3 className="text-xl font-bold text-slate-900">Đánh giá</h3>
           {course.canReview && <ReviewInput courseId={courseId} />}
           <Pagination url={`${BACKEND_BASE_URL}/api/courses/${courseId}/reviews`} render={(review) => <Review review={review} />} />
         </section>

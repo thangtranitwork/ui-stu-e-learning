@@ -8,12 +8,14 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart, faPaperPlane, faShare, faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import TimeDisplay from "../../components/TimeDisplay";
 import { getToken } from "../../App";
+import { apiFetch } from "../../api/client";
 import ViewMore from "../../components/ViewMore";
 import SockJS from "sockjs-client";
 import { Stomp } from "@stomp/stompjs";
 import { toast } from "react-toastify";
 import Comment from "../../components/Comment";
 import Popup from "../../components/Popup";
+import RichContent from "../../components/RichContent";
 
 export default function Post() {
   const { postId } = useParams();
@@ -26,103 +28,215 @@ export default function Post() {
   const setupWebSocket = useCallback((pId) => {
     const socket = new SockJS(`${BACKEND_BASE_URL}/ws`);
     const client = Stomp.over(socket);
-    client.connect({}, () => {
-      client.subscribe(`/post/${pId}/like`, (l) => { setPost((prev) => ({ ...prev, likeCount: JSON.parse(l.body) })); });
-      client.subscribe(`/post/${pId}/comment`, (c) => { setComments((prev) => [JSON.parse(c.body), ...prev]); });
-    }, () => { toast.error("Lỗi WebSocket!"); });
+    client.debug = () => {};
+    client.connect(
+      {},
+      () => {
+        client.subscribe(`/post/${pId}/like`, (l) => {
+          setPost((prev) => (prev ? { ...prev, likeCount: JSON.parse(l.body) } : prev));
+        });
+        client.subscribe(`/post/${pId}/comment`, (c) => {
+          const incoming = JSON.parse(c.body);
+          setComments((prev) =>
+            prev.some((item) => item.id === incoming.id) ? prev : [incoming, ...prev]
+          );
+        });
+      },
+      () => {}
+    );
+    return client;
   }, []);
 
   useEffect(() => {
+    let stompClient = null;
     const fetchPost = async () => {
-      const token = getToken();
-      const headers = { "Content-Type": "application/json" };
-      if (token) headers["Authorization"] = `Bearer ${token}`;
-      const response = await fetch(`${BACKEND_BASE_URL}/api/posts/${postId}`, { method: "GET", headers });
-      const data = await response.json();
-      if (data.code === 200) { setPost(data.body); setupWebSocket(data.body.id); document.title = data.body.title; }
-      else toast.error(data.message);
+      try {
+        const data = await apiFetch(`/api/posts/${postId}`, { method: "GET" }, { auth: Boolean(getToken()) });
+        if (data.code === 200) {
+          setPost(data.body);
+          stompClient = setupWebSocket(data.body.id);
+          document.title = data.body.title;
+        } else {
+          toast.error(data.message);
+        }
+      } catch {
+        toast.error("Không thể tải bài viết");
+      }
     };
     fetchPost();
-  }, [postId]);
+    return () => {
+      if (stompClient?.connected) stompClient.disconnect();
+    };
+  }, [postId, setupWebSocket]);
 
   const handleLike = async () => {
-    const token = getToken();
-    const headers = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = `Bearer ${token}`;
-    const url = post?.liked ? `${BACKEND_BASE_URL}/api/posts/${postId}/unlike` : `${BACKEND_BASE_URL}/api/posts/${postId}/like`;
+    if (!getToken()) {
+      toast.error("Vui lòng đăng nhập để thích bài viết!");
+      return;
+    }
+    const path = post?.liked ? `/api/posts/${postId}/unlike` : `/api/posts/${postId}/like`;
     const method = post?.liked ? "DELETE" : "POST";
-    const response = await fetch(url, { method, headers });
-    const data = await response.json();
-    if (data.code === 200) setPost((prev) => ({ ...prev, liked: !prev.liked }));
-    else toast.error(data.message);
+    const data = await apiFetch(path, { method }, { auth: true });
+    if (data.code === 200) {
+      setPost((prev) => ({
+        ...prev,
+        liked: !prev.liked,
+        likeCount: Math.max(0, (prev.likeCount || 0) + (prev.liked ? -1 : 1)),
+      }));
+    } else {
+      toast.error(data.message);
+    }
   };
 
   const handleComment = async (e) => {
     e.preventDefault();
-    const token = getToken();
-    const headers = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = `Bearer ${token}`;
-    const response = await fetch(`${BACKEND_BASE_URL}/api/posts/${postId}/comments/new`, {
-      method: "POST", headers, body: JSON.stringify({ content: comment }),
-    });
-    const data = await response.json();
-    if (data.code === 200) setComment("");
-    else toast.error(data.message);
+    if (!getToken()) {
+      toast.error("Vui lòng đăng nhập để gửi bình luận!");
+      return;
+    }
+    if (!comment.trim()) {
+      toast.error("Bình luận không được để trống!");
+      return;
+    }
+    try {
+      const data = await apiFetch(
+        `/api/posts/${postId}/comments/new`,
+        {
+          method: "POST",
+          body: JSON.stringify({ content: comment.trim() }),
+        },
+        { auth: true }
+      );
+      if (data.code === 200) {
+        setComment("");
+        if (data.body?.id) {
+          setComments((prev) =>
+            prev.some((item) => item.id === data.body.id) ? prev : [data.body, ...prev]
+          );
+        }
+      } else {
+        toast.error(data.message || "Không thể gửi bình luận");
+      }
+    } catch {
+      toast.error("Có lỗi xảy ra khi gửi bình luận!");
+    }
+  };
+
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: post?.title || "STU E-Learning",
+          text: post?.title,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast.success("Đã sao chép liên kết bài viết!");
+    } catch {
+      toast.info(`Liên kết: ${shareUrl}`);
+    }
   };
 
   const handleDelete = async () => {
-    const token = getToken();
-    const headers = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = `Bearer ${token}`;
-    const response = await fetch(`${BACKEND_BASE_URL}/api/posts/${postId}/delete`, { method: "DELETE", headers });
-    const data = await response.json();
-    if (data.code === 200) navigate("/posts");
-    else toast.error(data.message);
+    const data = await apiFetch(`/api/posts/${postId}/delete`, { method: "DELETE" }, { auth: true });
+    if (data.code === 200) {
+      toast.success("Đã xóa bài viết");
+      navigate("/posts");
+    } else {
+      toast.error(data.message);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 py-10">
-      <div className="container mx-auto px-6 max-w-3xl">
-        <article className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl shadow-2xl space-y-6">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 py-8">
+      <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+        <article className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
           <div className="flex items-center justify-between">
             <UserInfo user={post?.creator} />
             <TimeDisplay time={post?.createdAt} className="text-xs text-slate-500" />
           </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">{post?.title}</h1>
-          <div className="prose prose-invert prose-sm max-w-none text-slate-300" dangerouslySetInnerHTML={{ __html: post?.content }}></div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            {post?.title}
+          </h1>
+          <RichContent html={post?.content} />
 
-          <div className="flex items-center gap-3 pt-4 border-t border-white/5">
-            <button onClick={handleLike}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer border
-                ${post?.liked ? "bg-red-500/10 border-red-500/30 text-red-400" : "bg-white/5 border-white/10 text-slate-400 hover:text-red-400 hover:border-red-500/30"}`}>
-              <FontAwesomeIcon icon={faHeart} /> {post?.likeCount}
+          <div className="flex items-center gap-3 pt-4 border-t border-slate-200/80">
+            <button
+              type="button"
+              onClick={handleLike}
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer border
+                ${
+                  post?.liked
+                    ? "bg-rose-50 border-rose-200 text-rose-600"
+                    : "bg-white border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200"
+                }`}
+            >
+              <FontAwesomeIcon icon={faHeart} /> {post?.likeCount ?? 0}
             </button>
-            <Button primary small onClick={() => { try { navigator.share({ title: "STU E-Learning", text: post?.title }); } catch {} }} rightIcon={<FontAwesomeIcon icon={faShare} />}>
+            <Button
+              primary
+              small
+              type="button"
+              onClick={handleShare}
+              rightIcon={<FontAwesomeIcon icon={faShare} />}
+            >
               Chia sẻ
             </Button>
             {localStorage.getItem("userId") === post?.creator?.id && (
-              <Button danger small onClick={() => setIsPopupOpen(true)}><FontAwesomeIcon icon={faTrashCan} /></Button>
+              <Button danger small type="button" onClick={() => setIsPopupOpen(true)}>
+                <FontAwesomeIcon icon={faTrashCan} />
+              </Button>
             )}
           </div>
 
-          <Popup title="Xác nhận xóa" onClose={() => setIsPopupOpen(false)} isOpen={isPopupOpen}>
-            <p className="text-slate-400 text-sm mb-4">Bạn có chắc muốn xóa bài viết này?</p>
-            <div className="flex gap-3">
-              <Button outline onClick={() => setIsPopupOpen(false)}>Hủy</Button>
-              <Button danger onClick={handleDelete} rightIcon={<FontAwesomeIcon icon={faTrashCan} />}>Xóa</Button>
+          <Popup title="Xác nhận xóa" size="sm" onClose={() => setIsPopupOpen(false)} isOpen={isPopupOpen}>
+            <p className="text-slate-600 text-sm mb-5">
+              Bạn có chắc muốn xóa bài viết này? Hành động này không thể hoàn tác.
+            </p>
+            <div className="flex justify-end gap-2.5">
+              <Button outline onClick={() => setIsPopupOpen(false)}>
+                Hủy
+              </Button>
+              <Button danger onClick={handleDelete} rightIcon={<FontAwesomeIcon icon={faTrashCan} />}>
+                Xóa
+              </Button>
             </div>
           </Popup>
 
           {/* Comment Input */}
           <form onSubmit={handleComment}>
-            <Input placeholder="Bình luận" value={comment} onChange={(e) => setComment(e.target.value)}
-              actionIcon={<button type="submit" className="bg-transparent border-none text-indigo-400 hover:text-indigo-300 cursor-pointer"><FontAwesomeIcon icon={faPaperPlane} /></button>} />
+            <Input
+              placeholder="Viết bình luận..."
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              actionIcon={
+                <button
+                  type="submit"
+                  aria-label="Gửi bình luận"
+                  className="bg-transparent border-none text-blue-600 hover:text-blue-700 cursor-pointer"
+                >
+                  <FontAwesomeIcon icon={faPaperPlane} />
+                </button>
+              }
+            />
           </form>
 
           {/* Comments */}
           <div className="space-y-3">
-            {comments.map((c) => <Comment key={c.id} comment={c} />)}
-            <ViewMore url={`${BACKEND_BASE_URL}/api/posts/${postId}/comments`} render={(c) => <Comment key={c.id} comment={c} />} />
+            {comments.map((c) => (
+              <Comment key={c.id} comment={c} />
+            ))}
+            <ViewMore
+              url={`${BACKEND_BASE_URL}/api/posts/${postId}/comments`}
+              render={(c) => <Comment key={c.id} comment={c} />}
+            />
           </div>
         </article>
       </div>

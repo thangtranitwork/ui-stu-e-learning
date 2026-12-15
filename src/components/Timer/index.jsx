@@ -17,8 +17,8 @@ const Timer = ({ duration, remainingTime, onTimeout }) => {
   return (
     <div className="relative w-20 h-20 rounded-full flex items-center justify-center"
       style={{ background: `conic-gradient(${color} ${percentage * 3.6}deg, rgba(255,255,255,0.1) 0deg)` }}>
-      <div className="w-16 h-16 rounded-full bg-[#0a0a0a] flex items-center justify-center">
-        <span className="text-sm font-bold text-white">{formatTime(time)}</span>
+      <div className="w-16 h-16 rounded-full bg-[#F8FAFC] flex items-center justify-center">
+        <span className="text-sm font-bold text-slate-900">{formatTime(time)}</span>
       </div>
     </div>
   );

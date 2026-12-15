@@ -40,15 +40,15 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4 md:p-6">
-      <div className="w-full max-w-4xl bg-white/5 border border-white/10 rounded-2xl md:rounded-3xl backdrop-blur-xl shadow-2xl overflow-hidden animate-[slideUp_0.35s_ease]">
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4 md:p-6">
+      <div className="w-full max-w-4xl bg-white border border-slate-200 rounded-2xl md:rounded-3xl backdrop-blur-xl shadow-2xl overflow-hidden animate-[slideUp_0.35s_ease]">
         <div className="grid md:grid-cols-2">
           <form onSubmit={handleRegister} className="p-6 md:p-10 flex flex-col justify-center gap-5">
-            <Link to="/" className="text-slate-500 hover:text-white transition-colors text-sm flex items-center gap-2">
+            <Link to="/" className="text-slate-500 hover:text-slate-900 transition-colors text-sm flex items-center gap-2">
               <FontAwesomeIcon icon={faArrowLeft} /> Trang chủ
             </Link>
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-1">Đăng ký</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-1">Đăng ký</h2>
               <p className="text-sm text-slate-500">Tạo tài khoản mới để bắt đầu học</p>
             </div>
             <div className="space-y-4 pt-2">
@@ -61,7 +61,7 @@ export default function Register() {
               <Button outline large to="/login" className="flex-1">Đăng nhập</Button>
             </div>
           </form>
-          <div className="p-6 md:p-10 flex flex-col justify-center bg-white/[0.02] border-t md:border-t-0 md:border-l border-white/5">
+          <div className="p-6 md:p-10 flex flex-col justify-center bg-slate-50 border-t md:border-t-0 md:border-l border-slate-200/80">
             <OAuth2Login />
           </div>
         </div>

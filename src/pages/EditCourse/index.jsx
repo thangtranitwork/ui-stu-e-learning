@@ -65,9 +65,9 @@ export default function EditCourse() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 py-6 md:py-10">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 py-6 md:py-10">
       <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-white transition-colors mb-6 bg-transparent border-none cursor-pointer">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 transition-colors mb-6 bg-transparent border-none cursor-pointer">
           <FontAwesomeIcon icon={faArrowLeft} /> Quay lại
         </button>
 
@@ -80,8 +80,8 @@ export default function EditCourse() {
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
           {/* Form */}
-          <div className="lg:col-span-3 bg-white/5 border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl animate-[slideUp_0.35s_ease] space-y-6">
-            <h1 className="text-2xl font-bold text-white">Chỉnh Sửa Khóa Học</h1>
+          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl animate-[slideUp_0.35s_ease] space-y-6">
+            <h1 className="text-2xl font-bold text-slate-900">Chỉnh Sửa Khóa Học</h1>
             <form onSubmit={handleSubmit} className="space-y-5">
               <Input placeholder="Tên khóa học" name="name" value={course.name} onChange={handleChange} />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -93,9 +93,9 @@ export default function EditCourse() {
             </form>
 
             {/* Lessons section */}
-            <div className="pt-4 border-t border-white/10">
+            <div className="pt-4 border-t border-slate-200">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-white">Bài học ({course.lessons?.length || 0})</h3>
+                <h3 className="text-lg font-bold text-slate-900">Bài học ({course.lessons?.length || 0})</h3>
                 <Button outline small onClick={() => handleLessonPopup(null)} leftIcon={<FontAwesomeIcon icon={faPlus} />}>Thêm</Button>
               </div>
               <div className="space-y-2 max-h-[400px] overflow-y-auto overscroll-contain pr-1">

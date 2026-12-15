@@ -5,6 +5,7 @@ import UserInfo from "../../components/UserInfo";
 import LessonInfo from "../../components/LessonInfo";
 import Loader from "../../components/Loader";
 import { getToken } from "../../App";
+import RichContent from "../../components/RichContent";
 
 export default function LessonDetail() {
   const { courseId, lessonId } = useParams();
@@ -57,28 +58,28 @@ export default function LessonDetail() {
   if (!lesson) return <Loader />;
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 py-10" ref={contentRef}>
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 py-10" ref={contentRef}>
       <div className="container mx-auto px-6 max-w-4xl space-y-8">
         {/* Header */}
-        <div className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
-          <Link to={`/courses/${courseId}`} className="text-indigo-400 hover:text-indigo-300 text-sm mb-2 inline-block">
+        <div className="bg-white border border-slate-200 rounded-3xl p-8 backdrop-blur-xl">
+          <Link to={`/courses/${courseId}`} className="text-blue-600 hover:text-indigo-300 text-sm mb-2 inline-block">
             ← {lesson?.course.name}
           </Link>
           <div className="flex items-center gap-3 mb-4">
             <UserInfo user={lesson?.course.creator} />
           </div>
-          <h1 className="text-3xl font-extrabold text-white">{lesson?.name}</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900">{lesson?.name}</h1>
         </div>
 
         {/* Theory */}
-        <div className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
-          <div className="prose prose-invert prose-sm max-w-none text-slate-300" dangerouslySetInnerHTML={{ __html: lesson.theory }}></div>
+        <div className="bg-white border border-slate-200 rounded-3xl p-8 backdrop-blur-xl">
+          <RichContent html={lesson.theory} />
         </div>
 
         {/* Syllabus */}
         {syllabus.length > 0 && (
-          <section className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
-            <h3 className="text-xl font-bold text-white mb-4">Giáo trình</h3>
+          <section className="bg-white border border-slate-200 rounded-3xl p-8 backdrop-blur-xl">
+            <h3 className="text-xl font-bold text-slate-900 mb-4">Giáo trình</h3>
             <div className="space-y-2">
               {syllabus.map((item, index) => (
                 <LessonInfo key={index} lesson={item} index={index + 1} courseId={courseId}

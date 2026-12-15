@@ -30,16 +30,16 @@ export default function CourseCreate() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 py-6 md:py-10">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 py-6 md:py-10">
       <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-white transition-colors mb-6 bg-transparent border-none cursor-pointer">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 transition-colors mb-6 bg-transparent border-none cursor-pointer">
           <FontAwesomeIcon icon={faArrowLeft} /> Quay lại
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
           {/* Form */}
-          <div className="lg:col-span-3 bg-white/5 border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl animate-[slideUp_0.35s_ease]">
-            <h1 className="text-2xl font-bold text-white mb-6">Tạo Khóa Học Mới</h1>
+          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl animate-[slideUp_0.35s_ease]">
+            <h1 className="text-2xl font-bold text-slate-900 mb-6">Tạo Khóa Học Mới</h1>
             <form onSubmit={handleSubmit} className="space-y-5">
               <Input placeholder="Tên khóa học" name="name" value={courseData.name} onChange={handleChange} />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -42,14 +42,14 @@ export default function ForgotPassword() {
   const stepIcons = [faEnvelope, faShieldHalved, faKey];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4 md:p-6">
-      <div className="w-full max-w-md bg-white/5 border border-white/10 rounded-2xl md:rounded-3xl backdrop-blur-xl shadow-2xl p-6 md:p-10 space-y-6 animate-[slideUp_0.35s_ease]">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-white transition-colors bg-transparent border-none cursor-pointer">
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4 md:p-6">
+      <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl md:rounded-3xl backdrop-blur-xl shadow-2xl p-6 md:p-10 space-y-6 animate-[slideUp_0.35s_ease]">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 transition-colors bg-transparent border-none cursor-pointer">
           <FontAwesomeIcon icon={faArrowLeft} /> Quay lại
         </button>
 
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-1">Quên mật khẩu</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-1">Quên mật khẩu</h2>
           <p className="text-sm text-slate-500">Bước {step}/3 — {steps[step - 1]}</p>
         </div>
 
@@ -58,10 +58,10 @@ export default function ForgotPassword() {
           {[1, 2, 3].map((s) => (
             <div key={s} className="flex-1 flex flex-col items-center gap-1.5">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300
-                ${s <= step ? "bg-indigo-600 text-white shadow-lg shadow-indigo-500/30" : "bg-white/5 text-slate-600"}`}>
+                ${s <= step ? "bg-blue-600 text-white shadow-lg shadow-indigo-500/30" : "bg-white text-slate-600"}`}>
                 <FontAwesomeIcon icon={stepIcons[s - 1]} />
               </div>
-              <div className={`h-1 w-full rounded-full transition-all duration-500 ${s <= step ? "bg-indigo-600" : "bg-white/10"}`}></div>
+              <div className={`h-1 w-full rounded-full transition-all duration-500 ${s <= step ? "bg-blue-600" : "bg-slate-100"}`}></div>
             </div>
           ))}
         </div>

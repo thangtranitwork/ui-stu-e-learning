@@ -1,29 +1,47 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
-const Popup = ({ isOpen, onClose, title, children }) => {
+const SIZE_CLASSES = {
+  sm: "max-w-md",
+  md: "max-w-xl",
+  lg: "max-w-2xl",
+};
+
+const Popup = ({ isOpen, onClose, title, size = "md", children }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm animate-[fadeIn_0.2s_ease] p-4"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs animate-[fadeIn_0.18s_ease] p-4"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg bg-[#141420] border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-[scaleIn_0.2s_ease] flex flex-col max-h-[85vh]"
+        role="dialog"
+        aria-modal="true"
+        className={`relative w-full ${SIZE_CLASSES[size] || SIZE_CLASSES.md} bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden animate-[scaleIn_0.18s_ease] flex flex-col max-h-[88vh]`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header — always visible */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 flex-shrink-0">
-          <h2 className="text-lg font-bold text-white truncate pr-4">{title}</h2>
+        <div className="flex items-center justify-between px-6 py-4 bg-slate-50/70 border-b border-slate-200/80 flex-shrink-0">
+          <h2 className="text-lg font-bold text-slate-900 truncate pr-4">{title}</h2>
           <button
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer text-xl leading-none bg-transparent border-none flex-shrink-0"
+            type="button"
+            aria-label="Đóng"
+            className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-all cursor-pointer bg-transparent border-none flex-shrink-0"
             onClick={onClose}
           >
-            &times;
+            <FontAwesomeIcon icon={faXmark} />
           </button>
         </div>
-
-        {/* Body — scrollable when content is tall */}
         <div className="p-6 overflow-y-auto flex-1 overscroll-contain">{children}</div>
       </div>
     </div>

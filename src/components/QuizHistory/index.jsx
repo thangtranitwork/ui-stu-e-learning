@@ -14,9 +14,9 @@ const QuizHistory = ({ answerQuiz }) => {
       <div className={`rounded-2xl border p-5 transition-all duration-300 group cursor-pointer
         ${answerQuiz.canContinue ? "bg-amber-500/5 border-amber-500/20" : ""}
         ${isLow ? "bg-red-500/5 border-red-500/20" : "bg-emerald-500/5 border-emerald-500/20"}
-        hover:border-white/20 hover:bg-white/[0.08]`}>
+        hover:border-white/20 hover:bg-slate-50`}>
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-base font-bold text-white group-hover:text-indigo-400 transition-colors">{answerQuiz.quiz.name}</h3>
+          <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{answerQuiz.quiz.name}</h3>
           <UserInfo user={answerQuiz.quiz.user} />
         </div>
         <p className="text-slate-400 text-sm mb-2 line-clamp-1">{answerQuiz.quiz.description}</p>

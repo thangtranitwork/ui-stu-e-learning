@@ -23,26 +23,26 @@ export default function Input({
   const hasValue = value !== undefined && value !== "";
   const isActive = isFocused || hasValue || type === "date";
 
-  const height = small ? "h-10" : large ? "h-14" : "h-12";
+  const height = small ? "h-10" : large ? "h-13" : "h-11";
   const textSize = small ? "text-xs" : large ? "text-base" : "text-sm";
   const widthClass = full ? "w-full" : "";
-  const focusRing = isActive
-    ? "border-indigo-500 ring-2 ring-indigo-500/20"
-    : "border-white/10 hover:border-white/20";
+  const focusRing = isFocused
+    ? "border-blue-500 ring-3 ring-blue-500/15"
+    : "border-slate-200 hover:border-slate-300";
 
   return (
     <div
-      className={`relative flex items-center gap-2.5 bg-white/5 rounded-xl px-4 border transition-all duration-200 ${height} ${focusRing} ${textSize} ${widthClass} ${otherClass} ${className}`}
+      className={`relative flex items-center gap-2.5 bg-white rounded-xl px-3.5 border transition-all duration-200 shadow-xs ${height} ${focusRing} ${textSize} ${widthClass} ${otherClass} ${className}`}
     >
       {icon && (
-        <span className="text-slate-500 text-sm flex-shrink-0 w-5 text-center">
+        <span className="text-slate-400 text-sm flex-shrink-0 w-4 text-center">
           {icon}
         </span>
       )}
 
       <div className="relative flex-1 h-full flex items-center">
         <input
-          className={`w-full bg-transparent text-white outline-none border-none p-0 placeholder-transparent peer ${textSize}`}
+          className={`w-full bg-transparent text-slate-900 outline-none border-none p-0 placeholder-transparent peer ${textSize}`}
           type={type}
           onFocus={handleFocus}
           onBlur={handleBlur}
@@ -54,8 +54,8 @@ export default function Input({
         <label
           className={`absolute left-0 transition-all duration-200 pointer-events-none origin-left
             ${isActive
-              ? "-top-[22px] text-[11px] text-indigo-400 font-medium"
-              : "top-1/2 -translate-y-1/2 text-sm text-slate-500"
+              ? "-top-2.5 bg-white px-1 text-[11px] text-blue-600 font-semibold rounded"
+              : "top-1/2 -translate-y-1/2 text-sm text-slate-400"
             }`}
         >
           {placeholder}
@@ -64,7 +64,7 @@ export default function Input({
 
       {actionIcon && (
         <span
-          className="text-slate-500 hover:text-indigo-400 cursor-pointer transition-colors flex-shrink-0"
+          className="text-slate-400 hover:text-blue-600 cursor-pointer transition-colors flex-shrink-0"
           onClick={onActionIconClick}
         >
           {actionIcon}

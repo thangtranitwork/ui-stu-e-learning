@@ -66,20 +66,20 @@ function Chat() {
   };
 
   return (
-    <div className="h-[calc(100vh-5rem)] bg-[#0a0a0a] text-slate-200">
+    <div className="h-[calc(100vh-5rem)] bg-[#F8FAFC] text-slate-800">
       <div className="container mx-auto px-4 md:px-6 h-full max-w-6xl py-4">
-        <div className="bg-white/5 border border-white/10 rounded-2xl md:rounded-3xl backdrop-blur-xl shadow-2xl overflow-hidden h-full flex flex-col">
+        <div className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl backdrop-blur-xl shadow-2xl overflow-hidden h-full flex flex-col">
           {chat?.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-12 flex-1 min-h-0">
               {/* ── Chat List ── */}
-              <div className={`md:col-span-4 border-r border-white/5 flex flex-col min-h-0
+              <div className={`md:col-span-4 border-r border-slate-200/80 flex flex-col min-h-0
                 ${selectedChat ? "hidden md:flex" : "flex"}`}>
                 {/* Search */}
-                <div className="p-3 border-b border-white/5 flex-shrink-0">
+                <div className="p-3 border-b border-slate-200/80 flex-shrink-0">
                   <input
                     type="text" placeholder="Tìm bạn bè..." value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
                   />
                 </div>
 
@@ -89,7 +89,7 @@ function Chat() {
                     <div
                       key={c?.friend?.id}
                       onClick={() => handleChatClick(c?.friend?.id)}
-                      className={`px-4 py-3.5 cursor-pointer transition-all border-b border-white/5 hover:bg-white/5
+                      className={`px-4 py-3.5 cursor-pointer transition-all border-b border-slate-200/80 hover:bg-white
                         ${selectedChat === c?.friend?.id ? "bg-indigo-500/10 border-l-2 border-l-indigo-500" : ""}`}
                     >
                       <div className="flex items-center justify-between mb-1">
@@ -120,7 +120,7 @@ function Chat() {
                 {/* Mobile back button */}
                 <button
                   onClick={() => setSelectedChat("")}
-                  className="md:hidden flex items-center gap-2 px-4 py-2 text-sm text-slate-400 hover:text-white border-b border-white/5 bg-transparent border-x-0 border-t-0 cursor-pointer"
+                  className="md:hidden flex items-center gap-2 px-4 py-2 text-sm text-slate-400 hover:text-slate-900 border-b border-slate-200/80 bg-transparent border-x-0 border-t-0 cursor-pointer"
                 >
                   <FontAwesomeIcon icon={faArrowLeft} /> Danh sách
                 </button>

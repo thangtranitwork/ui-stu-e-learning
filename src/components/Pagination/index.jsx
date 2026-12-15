@@ -51,8 +51,8 @@ export default function Pagination({ url, render, searchQuery = "", attachToken 
   const handlePageChange = (pageNumber) => { pageNumber >= 0 && setCurrentPage(pageNumber); };
 
   const btnBase = "w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer";
-  const btnNormal = `${btnBase} bg-white/5 text-slate-400 border border-white/10 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed`;
-  const btnActive = `${btnBase} bg-indigo-600 text-white border-0 shadow-lg shadow-indigo-500/30`;
+  const btnNormal = `${btnBase} bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-40 disabled:cursor-not-allowed`;
+  const btnActive = `${btnBase} bg-blue-600 text-white border border-blue-600 shadow-sm`;
 
   return (
     <>
@@ -60,7 +60,7 @@ export default function Pagination({ url, render, searchQuery = "", attachToken 
         {currentPageData.length ? (
           renderWithOutMap ? render(currentPageData) : currentPageData.map(render)
         ) : (
-          <p className="text-center text-slate-500 py-8">Không có dữ liệu</p>
+          <p className="text-center text-slate-400 py-8 text-sm">Không có dữ liệu</p>
         )}
       </div>
       {totalPages > 1 && (

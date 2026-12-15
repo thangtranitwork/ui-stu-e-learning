@@ -1,96 +1,73 @@
-# 🎓 STU E-Learning Platform
+# STU E-Learning Platform (Frontend)
 
-<!-- ![STU E-Learning Banner](elearning_platform_banner_1777906032591.png) -->
+## Overview
 
-## 🌟 Overview
+**STU E-Learning** is a modern React web application for online learning, interactive quizzes, community discussions, and real-time messaging.
 
-**STU E-Learning** is a modern, comprehensive educational platform designed to provide a seamless learning experience for students and an efficient management system for instructors. Built with a focus on interactivity and performance, it features real-time communication, structured course management, and advanced assessment tools.
+## Key Features
 
-## ✨ Key Features
+- **Course Discovery & Learning:** Browse courses, view structured lessons, track completion progress, and leave reviews.
+- **Interactive Quizzes:** Timed quizzes with instant feedback, attempt history, and quiz creation tools.
+- **Community & Real-time Chat:** Rich-text discussion posts (with compressed image uploads and XSS sanitization via DOMPurify), comments, likes, friend management, and STOMP WebSocket chat.
+- **Authentication & Role Guards:** JWT login/register, OAuth2 social login, automatic access-token refresh via `apiFetch`, and route guards (`ProtectedRoute`) for authenticated, `CONTRIBUTOR`, and `ADMIN` views.
 
-### 📚 Course Management
-- **Course Discovery**: Browse and enroll in a wide variety of courses.
-- **Detailed Curriculum**: Structured lessons with rich text content and media.
-- **Progress Tracking**: Keep track of your learning journey across all courses.
+## Tech Stack
 
-### 📝 Assessment & Quizzes
-- **Dynamic Quizzes**: Interactive quiz system with multiple question types.
-- **Quiz Creation**: Tools for instructors to design comprehensive assessments.
-- **Real-time Feedback**: Instant results and reviews for quizzes.
+- **Frontend:** React 18, React Router v6
+- **Styling:** Tailwind CSS, Plus Jakarta Sans
+- **Icons:** FontAwesome
+- **Real-time:** `@stomp/stompjs` over `sockjs-client`
+- **Rich Text & Security:** `react-quill`, `dompurify`
 
-### 💬 Social & Interaction
-- **Real-time Chat**: Connect with peers and instructors via WebSocket-powered messaging.
-- **Community Posts**: Share knowledge, ask questions, and interact with the student community.
-- **Friend System**: Manage connections and build your learning network.
-
-### 🔐 Security & Administration
-- **Secure Authentication**: Robust login/register system with JWT and email verification.
-- **Admin Dashboard**: Comprehensive management tools for platform administrators.
-- **Profile Customization**: Detailed user profiles and preference management.
-
-## 🛠 Tech Stack
-
-- **Frontend**: [React.js 18](https://reactjs.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/), [SCSS](https://sass-lang.com/), [Bootstrap 5](https://getbootstrap.com/)
-- **Icons**: [FontAwesome](https://fontawesome.com/)
-- **Real-time**: [STOMP over SockJS](https://stomp-js.github.io/stomp-websocket/)
-- **Text Editor**: [Quill](https://quilljs.com/)
-- **State Management**: React Hooks & Context API
-- **Data Handling**: [XLSX](https://github.com/SheetJS/sheetjs) for Excel export/import
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js (v16.x or higher)
-- npm or yarn
+- Node.js 18+ and npm
 
-### Installation
+### Installation & Run
 
-1. **Clone the repository**:
+1. **Clone the repository:**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/thangtranitwork/ui-stu-e-learning.git
    cd ui-stu-e-learning
    ```
 
-2. **Install dependencies**:
+2. **Install dependencies:**
    ```bash
    npm install
    ```
 
-3. **Configure Environment**:
-   Create a `.env` file in the root directory and add your API endpoints:
+3. **Configure environment (optional):**
+   Create a `.env` file in the root directory if your backend is not running on `http://localhost:8080`:
    ```env
-   REACT_APP_API_URL=your_api_endpoint
+   REACT_APP_BACKEND_URL=http://localhost:8080
    ```
 
-4. **Run the application**:
+4. **Start the development server:**
    ```bash
    npm start
    ```
-   Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 src/
-├── assets/             # Images, fonts, and static files
-├── components/         # Reusable UI components (Buttons, Inputs, etc.)
-├── constant/           # App constants and configuration
-├── GlobalStyles/       # Global CSS and SCSS definitions
-├── pages/              # Main page views and route components
-├── routes/             # Route definitions and navigation logic
-├── App.jsx             # Main Application component
+├── api/                # Centralized fetch client & token refresh
+├── assets/             # Static images and icons
+├── components/         # Reusable UI components (Avatar, RichContent, ProtectedRoute, etc.)
+├── constant/           # Environment URLs & app constants
+├── GlobalStyles/       # Tailwind base & rich-content styles
+├── pages/              # Route views (Home, Courses, Quizzes, Posts, Chat, Admin, etc.)
+├── routes/             # Public & role-protected route definitions
+├── utils/              # HTML sanitization (DOMPurify) & helpers
+├── App.jsx             # Root component & token refresh loop
 └── index.js            # Application entry point
 ```
 
-## 🏗 Scripts
+## Available Scripts
 
 - `npm start`: Runs the app in development mode.
-- `npm run build`: Builds the app for production.
-- `npm test`: Launches the test runner.
-- `npm run eject`: Ejects the build tool configuration (use with caution).
-
----
-
-Developed with ❤️ for the STU community.
+- `npm run build`: Builds the production bundle into `build/`.
+- `npm test`: Runs the test suite.

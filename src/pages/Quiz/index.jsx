@@ -67,17 +67,17 @@ const Quiz = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 py-6 md:py-10">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 py-6 md:py-10">
       <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-white transition-colors mb-6 bg-transparent border-none cursor-pointer">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 transition-colors mb-6 bg-transparent border-none cursor-pointer">
           <FontAwesomeIcon icon={faArrowLeft} /> Quay lại
         </button>
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl animate-[slideUp_0.35s_ease]">
+        <div className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-2xl animate-[slideUp_0.35s_ease]">
           {/* Header */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-white">{quizName}</h2>
+              <h2 className="text-2xl font-bold text-slate-900">{quizName}</h2>
               <p className="text-sm text-slate-500">{duration} phút · {questions.length} câu</p>
             </div>
             {score >= 0 && (
@@ -106,10 +106,10 @@ const Quiz = () => {
                       {/* Progress dots */}
                       <div className="hidden sm:flex gap-1">
                         {questions.map((_, i) => (
-                          <div key={i} className={`w-2 h-2 rounded-full transition-all ${i === currentQuestionIndex ? "bg-indigo-500 scale-125" : i < currentQuestionIndex ? "bg-indigo-500/40" : "bg-white/10"}`}></div>
+                          <div key={i} className={`w-2 h-2 rounded-full transition-all ${i === currentQuestionIndex ? "bg-indigo-500 scale-125" : i < currentQuestionIndex ? "bg-indigo-500/40" : "bg-slate-100"}`}></div>
                         ))}
                       </div>
-                      <span className="text-sm text-slate-400 font-semibold bg-white/5 px-4 py-2 rounded-full ml-2">
+                      <span className="text-sm text-slate-400 font-semibold bg-white px-4 py-2 rounded-full ml-2">
                         {currentQuestionIndex + 1}/{questions.length}
                       </span>
                     </div>
@@ -120,7 +120,7 @@ const Quiz = () => {
                 <div className="space-y-4">
                   <Popup isOpen={isPopupOpen} title={quizName} onClose={() => setIsPopupOpen(false)}>
                     <div className="text-center py-4">
-                      <p className="text-4xl font-extrabold text-white mb-2">{score}/{questions.length}</p>
+                      <p className="text-4xl font-extrabold text-slate-900 mb-2">{score}/{questions.length}</p>
                       <p className="text-slate-400 mb-6">{score > questions.length / 2 ? "Tuyệt vời! 🎉" : "Cố gắng hơn nhé! 💪"}</p>
                       <div className="flex gap-3 justify-center">
                         <Button secondary to="/quizzes">Trắc nghiệm khác</Button>
